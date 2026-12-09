@@ -1,0 +1,25 @@
+[
+    {"id": "q1", "question": "What chunk size and overlap were chosen for splitting documents?",
+     "answerable": true, "expected_source": "sample_internship_notes.md",
+     "expected_keywords": ["800", "120"]},
+    {"id": "q2", "question": "Which embedding model is used and how many dimensions do its vectors have?",
+     "answerable": true, "expected_source": "sample_internship_notes.md",
+     "expected_keywords": ["MiniLM", "384"]},
+    {"id": "q3", "question": "How much did few-shot prompting improve the rate of valid JSON replies?",
+     "answerable": true, "expected_source": "sample_internship_notes.md",
+     "expected_keywords": ["94"]},
+    {"id": "q4", "question": "When is the weekly review with the mentor?",
+     "answerable": true, "expected_source": "sample_internship_notes.md",
+     "expected_keywords": ["Thursday"]},
+    {"id": "q5", "question": "How many days are logs retained?",
+     "answerable": true, "expected_source": "sample_security_note.txt",
+     "expected_keywords": ["30"]},
+    {"id": "q6", "question": "What extension should I call for security incidents?",
+     "answerable": true, "expected_source": "sample_security_note.txt",
+     "expected_keywords": ["4417"]},
+    {"id": "u1", "question": "What is on the cafeteria menu on Friday?",
+     "answerable": false, "expected_source": null, "expected_keywords": []},
+    {"id": "u2", "question": "Who won the 2022 football world cup?",
+     "answerable": false, "expected_source": null, "expected_keywords": []}
+  ]
+  
