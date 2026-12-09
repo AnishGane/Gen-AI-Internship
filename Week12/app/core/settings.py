@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     qdrant_path: str = "./data_store/qdrant"
     collection_name: str = "internship_knowledge"
 
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_model: str = "nvidia/nemotron-3.5-embed-1b:free"
     top_k: int = 4
     min_score: float = 0.30
     chunk_size: int = 800
