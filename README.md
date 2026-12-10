@@ -175,6 +175,19 @@ uv run Week1/day1/01_lists.py
 
 ---
 
+## Week 12
+
+| Day | Topics Covered | Files | Link |
+| --- | --- | --- | --- |
+| Day 1 | Final project setup, configuration and API skeleton (Internship Knowledge Copilot) | `app/main.py`, `app/core/settings.py`, `app/core/errors.py`, `app/core/logging.py`, `pyproject.toml`, `.env.example`, `check_env.py` | [Go to core](./Week12/app/core/) |
+| Day 2 | Document ingestion: text extraction, chunking, embeddings and indexing | `app/ingestion/loaders.py`, `app/ingestion/chunking.py`, `app/ingestion/embeddings.py`, `app/ingestion/service.py`, `app/core/db.py` | [Go to ingestion](./Week12/app/ingestion/) |
+| Day 3 | Qdrant vector store, semantic retrieval and source citations | `app/retrieval/store.py`, `app/schemas/models.py`, `app/api/routes.py` | [Go to retrieval](./Week12/app/retrieval/) |
+| Day 4 | LangGraph workflow (route, retrieve, answer, validate, respond), structured output, validation and one bounded retry | `app/workflow/graph.py`, `app/workflow/routing.py`, `app/workflow/prompts.py`, `app/workflow/answering.py`, `app/workflow/llm.py`, `app/core/chat_service.py` | [Go to workflow](./Week12/app/workflow/) |
+| Day 5 | Streamlit UI, session history, feedback, run traces and evaluation report | `app/ui/streamlit_app.py`, `app/evaluation/runner.py`, `evals/dataset.json`, `data/sample_internship_notes.md`, `data/sample_security_note.txt` | [Go to UI](./Week12/app/ui/) |
+| Day 6 | Tests, final demo run with sample documents and project documentation | `tests/conftest.py`, `tests/test_chunking.py`, `tests/test_validation.py`, `tests/test_workflow.py`, `tests/test_api.py`, `README.md`, `Acme_Labs_GenAI_Internship_Notes_DEMO.pdf`, `Orbit_Cloud_Onboarding_Handbook_DEMO.md` | [Go to Week12](./Week12/) |
+
+---
+
 ## Internship Progress
 
 - **Month 1**
@@ -191,7 +204,7 @@ uv run Week1/day1/01_lists.py
 - [x] Week 9
 - [x] Week 10
 - [x] Week 11
-- [ ] Week 12
+- [x] Week 12
 
 ---
 
