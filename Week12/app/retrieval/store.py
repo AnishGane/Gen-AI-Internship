@@ -24,7 +24,7 @@ class VectorStore:
             s = self.settings
             try:
                 if s.qdrant_url:
-                    self._client = QdrantClient(url=s.qdrant_url, timeout=10)
+                    self._client = QdrantClient(url=s.qdrant_url, api_key=s.qdrant_api_key or None, timeout=10)
                 elif s.qdrant_path == ":memory:":
                     self._client = QdrantClient(":memory:")
                 else:
@@ -34,6 +34,29 @@ class VectorStore:
                                "QDRANT_PATH (local mode allows only one running process).",
                                503, "qdrant_unavailable") from exc
         return self._client
+
+    def _foreign_reason(self) -> str | None:
+        c = self.client
+        if not c.collection_exists(self.collection):
+            return None
+        vectors = c.get_collection(self.collection).config.params.vectors
+        if isinstance(vectors, dict):
+            return "it uses named vectors (e.g. dense+sparse), like another project's collection"
+        if c.count(self.collection, exact=True).count == 0:
+            return None
+        points, _ = c.scroll(self.collection, limit=1, with_payload=True)
+        payload = points[0].payload or {} if points else {}
+        if not {"chunk_id", "doc_id", "source", "text"} <= payload.keys():
+            return "its points do not have this app's payload fields"
+        return None
+
+    def _refuse_foreign(self) -> None:
+        reason = self._foreign_reason()
+        if reason:
+            raise AppError(
+                f"Collection '{self.collection}' was not created by this app ({reason}). "
+                "Set a different COLLECTION_NAME in .env so your other data is not touched.",
+                409, "foreign_collection")
 
     def ensure_collection(self, dim: int) -> None:
         with self._lock:
@@ -93,3 +116,12 @@ class VectorStore:
             if not self.client.collection_exists(self.collection):
                 return 0
             return self.client.count(self.collection, exact=True).count
+    
+    def close(self) -> None:
+        with self._lock:
+            if self._client is not None:
+                try:
+                    self._client.close()
+                except Exception: 
+                    pass
+                self._client = None

@@ -53,7 +53,15 @@ class LLMClient:
         except openai.APIError as exc:
             log.warning("LLM API error: %s", type(exc).__name__)
             raise LLMUnavailable("The model provider returned an error. Try again shortly.") from exc
-        content = resp.choices[0].message.content if resp.choices else None
+        choice = resp.choices[0] if resp.choices else None
+        content = choice.message.content if choice else None
+        if not content or not content.strip():
+            reason = getattr(choice, "finish_reason", None)
+            hint = (" It ran out of tokens before answering: raise LLM_MAX_TOKENS."
+                    if reason == "length" else "")
+            raise LLMUnavailable(
+                f"The model returned an empty response (finish_reason={reason}).{hint} "
+                "Try a specific model instead of a router like openrouter/free.")
         if not content or not content.strip():
             raise LLMUnavailable("The model returned an empty response.")
         return content
